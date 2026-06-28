@@ -6,6 +6,11 @@ class CameraSystem:
     def __init__(self, camera_0, camera_1):
         self.camera_0 = camera_0
         self.camera_1 = camera_1
+    def getFrames(self):
+        frames = []
+        frames.append(self.camera_0.getFrame())
+        frames.append(self.camera_1.getFrame())
+        return frames
     def getPos(self):
         rays_0 = self.camera_0.read()
         rays_1 = self.camera_1.read()
@@ -38,6 +43,6 @@ class CameraSystem:
         s = (a*e - b*d)/denom
 
         point_A = pos_A + t * ray_A
-        point_B = pos_B + t * ray_B
+        point_B = pos_B + s * ray_B
         midpoint = (point_A + point_B)/2
         return midpoint

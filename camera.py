@@ -22,6 +22,12 @@ class Camera():
 
         self.FOV_horizontal = FOV_horizontal
         self.FOV_vertical = FOV_vertical
+    def getFrame(self):
+        ret, frame = self.cap.read()
+        if ret:
+            return frame
+        else:
+            return None
     def read(self):
         rays = []
         ok, frame = self.cap.read()
